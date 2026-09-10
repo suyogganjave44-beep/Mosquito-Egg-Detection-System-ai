@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { onAuthStateChanged, User as FirebaseUser } from 'firebase/auth';
-import { doc, getDoc, updateDoc } from 'firebase/firestore';
+import { doc, getDoc, updateDoc, setDoc } from 'firebase/firestore';
 import { auth, db } from '../firebase/config';
 import { User, Role } from '../types';
 
@@ -21,7 +21,7 @@ export function useAuth() {
             let userRole = (userData.role as string)?.toUpperCase() as Role || 'USER';
             
             // Auto-promote special user to ADMIN
-            if (firebaseUser.email?.toLowerCase() === 'suyogganjave44@gmail.com' && userRole !== 'ADMIN') {
+            if ((firebaseUser.email?.toLowerCase() === 'suyogganjave44@gmail.com' || firebaseUser.email?.toLowerCase() === 'admin12@gmail.com') && userRole !== 'ADMIN') {
               userRole = 'ADMIN';
               await updateDoc(docRef, { role: 'ADMIN' });
             }
@@ -36,11 +36,28 @@ export function useAuth() {
             setIsAuthenticated(true);
           } else {
             // Fallback for guest or new user without doc
+            let fallbackRole = 'USER';
+            if (firebaseUser.email?.toLowerCase() === 'suyogganjave44@gmail.com' || firebaseUser.email?.toLowerCase() === 'admin12@gmail.com') {
+              fallbackRole = 'ADMIN';
+              // Optionally create the doc here
+              try {
+                
+                await setDoc(docRef, {
+                  uid: firebaseUser.uid,
+                  name: firebaseUser.displayName || 'Admin',
+                  email: firebaseUser.email,
+                  role: 'ADMIN',
+                  createdAt: new Date().toISOString(),
+                  location: ''
+                });
+              } catch(e) { console.log(e); }
+            }
+            
             setUser({
               uid: firebaseUser.uid,
               name: firebaseUser.displayName || 'Guest User',
               email: firebaseUser.email || '',
-              role: 'USER',
+              role: fallbackRole as Role,
               location: ''
             });
             setIsAuthenticated(true);

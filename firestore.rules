@@ -37,7 +37,9 @@ service cloud.firestore {
     }
 
     match /adminActions/{actionId} {
-      allow read, write: if isAdmin();
+      allow read: if isAdmin();
+      allow create: if isAdmin();
+      allow update, delete: if false;
     }
   }
 }

@@ -20,7 +20,7 @@ import { AdminRiskAreas } from './pages/admin/AdminRiskAreas';
 import { Settings } from './pages/user/Settings';
 
 // Remaining Placeholders
-const AdminAudit = () => <div className="p-8">Admin Audit</div>;
+import { AdminAudit } from './pages/admin/AdminAudit';
 
 import { LocationProvider } from "./context/LocationContext";
 

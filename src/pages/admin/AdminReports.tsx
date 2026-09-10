@@ -1,12 +1,15 @@
 import React, { useEffect, useState } from 'react';
 import { ShieldAlert, CheckCircle, XCircle, Clock, MapPin, Loader2 } from 'lucide-react';
 import { fetchReports } from '../../services/firebaseService';
+import { useAuth } from '../../hooks/useAuth';
+import { logAdminAction } from '../../services/auditService';
 import { doc, updateDoc } from 'firebase/firestore';
 import { db } from '../../firebase/config';
 import { Report } from '../../types';
 import { cn } from '../../utils';
 
 export function AdminReports() {
+  const { user } = useAuth();
   const [reports, setReports] = useState<Report[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [filter, setFilter] = useState<'ALL' | 'PENDING' | 'VERIFIED' | 'REJECTED' | 'RESOLVED'>('PENDING');
@@ -27,13 +30,37 @@ export function AdminReports() {
     }
   };
 
-  const handleUpdateStatus = async (reportId: string, newStatus: string) => {
+    const handleUpdateStatus = async (reportId: string, newStatus: string) => {
     try {
+      const report = reports.find(r => r.id === reportId);
+      const previousStatus = report?.status || 'UNKNOWN';
+
       await updateDoc(doc(db, 'reports', reportId), {
         status: newStatus
       });
       // Optimistically update
       setReports(reports.map(r => r.id === reportId ? { ...r, status: newStatus as any } : r));
+      
+      // Log audit
+      if (user) {
+        let actionType = 'Report edited';
+        if (newStatus === 'VERIFIED') actionType = 'Report verified';
+        else if (newStatus === 'REJECTED') actionType = 'Report rejected';
+        else if (newStatus === 'RESOLVED') actionType = 'Report marked resolved';
+        
+        logAdminAction({
+          adminId: user.uid,
+          adminName: user.name,
+          adminEmail: user.email,
+          actionType: actionType as any,
+          module: 'Reports',
+          recordId: reportId,
+          description: `Changed report status to ${newStatus}`,
+          previousValue: previousStatus,
+          newValue: newStatus,
+          location: report?.locationName
+        });
+      }
     } catch (error) {
       console.error("Failed to update report", error);
     }

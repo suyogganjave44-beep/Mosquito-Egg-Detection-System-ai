@@ -38,7 +38,7 @@ export function Register() {
     try {
       const userCredential = await createUserWithEmailAndPassword(auth, email, password);
       
-      const role = email.toLowerCase() === 'suyogganjave44@gmail.com' ? 'ADMIN' : 'USER';
+      const role = (email.toLowerCase() === 'suyogganjave44@gmail.com' || email.toLowerCase() === 'admin12@gmail.com') ? 'ADMIN' : 'USER';
       
       // Create user document
       await setDoc(doc(db, 'users', userCredential.user.uid), {
@@ -74,7 +74,7 @@ export function Register() {
       
       if (!userDoc.exists()) {
         // Initialize new Google user
-        const role = user.email?.toLowerCase() === 'suyogganjave44@gmail.com' ? 'ADMIN' : 'USER';
+        const role = (user.email?.toLowerCase() === 'suyogganjave44@gmail.com' || user.email?.toLowerCase() === 'admin12@gmail.com') ? 'ADMIN' : 'USER';
         
         await setDoc(userDocRef, {
           uid: user.uid,

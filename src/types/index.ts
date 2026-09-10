@@ -74,3 +74,47 @@ export type RiskArea = {
   precautions?: string;
   photoUrl?: string;
 };
+
+export type AuditActionType =
+  | 'Report verified'
+  | 'Report rejected'
+  | 'Report marked resolved'
+  | 'Report edited'
+  | 'Report deleted'
+  | 'Risk area added'
+  | 'Risk area edited'
+  | 'Risk level changed'
+  | 'Risk area removed'
+  | 'Risk note changed'
+  | 'User role changed'
+  | 'Admin account added'
+  | 'Admin account disabled'
+  | 'Admin account enabled'
+  | 'Alert created'
+  | 'Alert edited'
+  | 'Alert deleted'
+  | 'Risk calculation threshold changed'
+  | 'Important system setting changed';
+
+export type AuditModule =
+  | 'Reports'
+  | 'Risk Areas'
+  | 'Users'
+  | 'Alerts'
+  | 'Settings';
+
+export type AdminAction = {
+  id: string; // Document ID (usually same as actionId for convenience, but we'll use firestore id)
+  adminId: string;
+  adminName: string;
+  adminEmail: string;
+  actionType: AuditActionType;
+  module: AuditModule;
+  recordId?: string;
+  description: string;
+  previousValue?: string;
+  newValue?: string;
+  location?: string;
+  reason?: string;
+  timestamp: string; // ISO String
+};

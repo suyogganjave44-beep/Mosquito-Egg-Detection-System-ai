@@ -51,7 +51,7 @@ export function Login() {
       const userDoc = await getDoc(userDocRef);
       
       if (!userDoc.exists()) {
-        const role = user.email?.toLowerCase() === 'suyogganjave44@gmail.com' ? 'ADMIN' : 'USER';
+        const role = (user.email?.toLowerCase() === 'suyogganjave44@gmail.com' || user.email?.toLowerCase() === 'admin12@gmail.com') ? 'ADMIN' : 'USER';
         await setDoc(userDocRef, {
           uid: user.uid,
           name: user.displayName || 'Google User',

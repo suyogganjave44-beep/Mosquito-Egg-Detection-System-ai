@@ -38,23 +38,36 @@ export function AdminRiskAreas() {
     }
   };
 
-  const handleAdd = async (e: React.FormEvent) => {
+    const handleAdd = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!user || user.role !== 'ADMIN') return;
-    
     setIsAdding(true);
     try {
-      await addDoc(collection(db, 'riskAreas'), {
+      const docRef = await addDoc(collection(db, 'riskAreas'), {
         ...formData,
         verifiedReports: 0,
         lastUpdated: new Date().toISOString()
       });
       await loadAreas();
-      setFormData({
-        name: '', state: '', district: '', latitude: 18.5204, longitude: 73.8567, riskScore: 50, riskLevel: 'MEDIUM', mainFactor: ''
+      
+      // Log audit
+      logAdminAction({
+        adminId: user.uid,
+        adminName: user.name,
+        adminEmail: user.email,
+        actionType: 'Risk area added',
+        module: 'Risk Areas',
+        recordId: docRef.id,
+        description: `Added new risk area: ${formData.name}`,
+        newValue: JSON.stringify(formData),
+        location: formData.name
       });
-    } catch (error) {
-      console.error(error);
+      
+      setFormData({
+        name: '', state: '', district: '', riskScore: 50, riskLevel: 'MEDIUM', mainFactor: '', latitude: 0, longitude: 0
+      });
+    } catch (err: any) {
+      console.warn(err.code || err.message);
     } finally {
       setIsAdding(false);
     }
