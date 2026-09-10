@@ -1,5 +1,5 @@
 import React from 'react';
-import { NavLink, Outlet, Navigate, useNavigate } from 'react-router-dom';
+import { NavLink, Outlet, Navigate, useNavigate, useLocation } from 'react-router-dom';
 import { Home, CloudRain, Camera, Map, Bell, User as UserIcon, ShieldAlert, BarChart3, Settings, Loader2, LogOut, Edit, LineChart, ShieldPlus } from "lucide-react";
 import { Logo } from "../Logo";
 import { signOut } from 'firebase/auth';
@@ -116,7 +116,8 @@ export function Navigation() {
 import { LocationPermissionModal } from "../LocationPermissionModal";
 
 export function AppLayout() {
-  const { isAuthenticated, isLoading } = useAuth();
+  const { user, isAuthenticated, isLoading } = useAuth();
+  const location = useLocation();
   useSettings(); // Initialize settings globally
 
   if (isLoading) {
@@ -129,6 +130,18 @@ export function AppLayout() {
 
   if (!isAuthenticated) {
     return <Navigate to="/login" replace />;
+  }
+
+  // Role-based routing enforcement
+  if (user?.role === 'ADMIN') {
+    const isUserRoute = ['/dashboard', '/env-data', '/map', '/report', '/prevention'].includes(location.pathname);
+    if (isUserRoute || location.pathname === '/') {
+      return <Navigate to="/admin" replace />;
+    }
+  } else if (user?.role === 'USER') {
+    if (location.pathname.startsWith('/admin')) {
+      return <Navigate to="/dashboard" replace />;
+    }
   }
 
   return (

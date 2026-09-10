@@ -18,7 +18,7 @@ export function useAuth() {
           
           if (docSnap.exists()) {
             const userData = docSnap.data();
-            let userRole = userData.role as Role || 'USER';
+            let userRole = (userData.role as string)?.toUpperCase() as Role || 'USER';
             
             // Auto-promote special user to ADMIN
             if (firebaseUser.email?.toLowerCase() === 'suyogganjave44@gmail.com' && userRole !== 'ADMIN') {
