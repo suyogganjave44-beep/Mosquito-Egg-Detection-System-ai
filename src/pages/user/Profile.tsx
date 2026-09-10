@@ -36,7 +36,7 @@ export function Profile() {
       </div>
 
       <div className="space-y-4">
-        <button className="w-full bg-white p-4 rounded-xl border border-slate-100 flex items-center justify-between hover:bg-slate-50 transition-colors">
+        <button onClick={() => navigate('/settings')} className="w-full bg-white p-4 rounded-xl border border-slate-100 flex items-center justify-between hover:bg-slate-50 transition-colors">
           <div className="flex items-center gap-3">
             <Settings className="w-5 h-5 text-slate-400" />
             <span className="font-medium text-slate-700">App Settings</span>

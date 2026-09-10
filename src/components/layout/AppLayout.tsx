@@ -6,6 +6,7 @@ import { signOut } from 'firebase/auth';
 import { auth } from '../../firebase/config';
 import { cn } from '../../utils';
 import { useAuth } from '../../hooks/useAuth';
+import { useSettings } from '../../hooks/useSettings';
 
 export function Navigation() {
   const { user } = useAuth();
@@ -116,6 +117,7 @@ import { LocationPermissionModal } from "../LocationPermissionModal";
 
 export function AppLayout() {
   const { isAuthenticated, isLoading } = useAuth();
+  useSettings(); // Initialize settings globally
 
   if (isLoading) {
     return (

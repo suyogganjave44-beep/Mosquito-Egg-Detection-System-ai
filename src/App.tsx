@@ -17,6 +17,7 @@ import { Register } from './pages/auth/Register';
 import { AdminReports } from './pages/admin/AdminReports';
 
 import { AdminRiskAreas } from './pages/admin/AdminRiskAreas';
+import { Settings } from './pages/user/Settings';
 
 // Remaining Placeholders
 const AdminAudit = () => <div className="p-8">Admin Audit</div>;
@@ -42,6 +43,7 @@ export default function App() {
           <Route path="/alerts" element={<Alerts />} />
           <Route path="/prevention" element={<Prevention />} />
           <Route path="/profile" element={<Profile />} />
+          <Route path="/settings" element={<Settings />} />
           
           {/* Admin Routes */}
           <Route path="/admin" element={<AdminDashboard />} />
