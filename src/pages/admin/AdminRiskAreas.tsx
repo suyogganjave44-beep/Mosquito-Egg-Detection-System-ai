@@ -95,7 +95,7 @@ export function AdminRiskAreas() {
       }
       await loadAreas();
     } catch (err) {
-      console.error(err);
+      console.warn(err.code || err.message);
     } finally {
       setIsAdding(false);
     }

@@ -86,7 +86,7 @@ export function Report() {
       
       setSubmitted(true);
     } catch (err: any) {
-      console.error(err);
+      console.warn(err.code || err.message);
       setError('Failed to submit report. Please try again.');
     } finally {
       setIsSubmitting(false);

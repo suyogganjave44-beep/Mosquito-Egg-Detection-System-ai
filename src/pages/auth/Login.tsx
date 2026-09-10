@@ -31,7 +31,7 @@ export function Login() {
       await signInWithEmailAndPassword(auth, email, password);
       navigate('/dashboard');
     } catch (err: any) {
-      console.error(err);
+      console.warn(err.code || err.message);
       setError(getAuthErrorMessage(err.code));
     } finally {
       setIsLoading(false);
@@ -63,7 +63,7 @@ export function Login() {
       }
       navigate('/dashboard');
     } catch (err: any) {
-      console.error(err);
+      console.warn(err.code || err.message);
       if (err.code !== 'auth/popup-closed-by-user') {
         setError(getAuthErrorMessage(err.code) || 'Failed to sign in with Google');
       }
@@ -94,7 +94,7 @@ export function Login() {
       }
       navigate('/dashboard');
     } catch (err: any) {
-      console.error(err);
+      console.warn(err.code || err.message);
       setError(getAuthErrorMessage(err.code) || 'Failed to sign in as guest');
     } finally {
       setIsLoading(false);
