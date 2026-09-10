@@ -1,0 +1,6 @@
+{
+  "name": "Mosquito Guard",
+  "description": "AI-Powered Mosquito Breeding Risk Detection",
+  "requestFramePermissions": ["camera", "geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

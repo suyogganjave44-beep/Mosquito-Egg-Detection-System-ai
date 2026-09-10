@@ -1,0 +1,91 @@
+{
+  "collections": [
+    {
+      "name": "users",
+      "fields": [
+        { "name": "uid", "type": "string" },
+        { "name": "name", "type": "string" },
+        { "name": "email", "type": "string" },
+        { "name": "role", "type": "string" },
+        { "name": "location", "type": "string" }
+      ],
+      "rules": [
+        { "allow": "read", "condition": "request.auth != null && (request.auth.uid == resource.id || get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'ADMIN')" },
+        { "allow": "write", "condition": "request.auth != null && (request.auth.uid == resource.id || get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'ADMIN')" }
+      ]
+    },
+    {
+      "name": "reports",
+      "fields": [
+        { "name": "userId", "type": "string" },
+        { "name": "userName", "type": "string" },
+        { "name": "photoUrl", "type": "string" },
+        { "name": "locationName", "type": "string" },
+        { "name": "latitude", "type": "number" },
+        { "name": "longitude", "type": "number" },
+        { "name": "problemType", "type": "string" },
+        { "name": "description", "type": "string" },
+        { "name": "status", "type": "string" },
+        { "name": "date", "type": "string" },
+        { "name": "riskScore", "type": "number" },
+        { "name": "aiObservation", "type": "string" }
+      ],
+      "rules": [
+        { "allow": "read", "condition": "request.auth != null" },
+        { "allow": "create", "condition": "request.auth != null && request.resource.data.userId == request.auth.uid" },
+        { "allow": "update, delete", "condition": "request.auth != null && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'ADMIN'" }
+      ]
+    },
+    {
+      "name": "riskAreas",
+      "fields": [
+        { "name": "name", "type": "string" },
+        { "name": "state", "type": "string" },
+        { "name": "district", "type": "string" },
+        { "name": "riskScore", "type": "number" },
+        { "name": "riskLevel", "type": "string" },
+        { "name": "mainFactor", "type": "string" },
+        { "name": "verifiedReports", "type": "number" },
+        { "name": "lastUpdated", "type": "string" },
+        { "name": "latitude", "type": "number" },
+        { "name": "longitude", "type": "number" }
+      ],
+      "rules": [
+        { "allow": "read", "condition": "true" },
+        { "allow": "write", "condition": "request.auth != null && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'ADMIN'" }
+      ]
+    },
+    {
+      "name": "environmentalData",
+      "fields": [],
+      "rules": [
+        { "allow": "read", "condition": "true" },
+        { "allow": "write", "condition": "request.auth != null && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'ADMIN'" }
+      ]
+    },
+    {
+      "name": "alerts",
+      "fields": [],
+      "rules": [
+        { "allow": "read", "condition": "true" },
+        { "allow": "write", "condition": "request.auth != null && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'ADMIN'" }
+      ]
+    },
+    {
+      "name": "riskHistory",
+      "fields": [],
+      "rules": [
+        { "allow": "read", "condition": "true" },
+        { "allow": "write", "condition": "request.auth != null && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'ADMIN'" }
+      ]
+    },
+    {
+      "name": "adminActions",
+      "fields": [],
+      "rules": [
+        { "allow": "read", "condition": "request.auth != null && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'ADMIN'" },
+        { "allow": "write", "condition": "request.auth != null && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'ADMIN'" }
+      ]
+    }
+  ]
+}
